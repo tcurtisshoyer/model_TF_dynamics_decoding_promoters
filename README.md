@@ -7,17 +7,18 @@ Use "Main_Publication.py" to perform the computational screen on a set of specif
 
 Functions that define the ODE model and the TF dynamics input are imported from "Functions_ODEmodels.py" and "Functions_SquareWaves".
 
-INPUTS:
+--- INPUTS:
+
 "Main_Publication.py" takes parameter spaces from the "ParamSpaces" directory. Parameter spaces for a set of example configurations are provided in files (one row per parameter set) named as "ParamSpace_Full_LHS_topoID_#####.csv" where ##### is a unique ID ("topoID") specifying a configuration that is defined in different file (one row per configuration) that holds all the configurations, e.g. "ParamSpace_Topo_Classified_pd_Subset_2_3_4_State_Natural_LessThan3RegTransitions.csv" for the configurations in screen 1 of the paper and "ParamSpace_Topo_Classified_pd_Subset_2or3State_NoRepressorTranscr.csv" for the configurations in screen 2 of the paper. The user can also generate parameter spaces for a set of configurations using "MakeParamSpace_LatinHyperSpaceSampling_AllModels_SaturatingTF_byTopo.py" in the "ParamSpaces" directory, either by first generating their own Latin Hypercube Sample (LHS sample) or using the pre-generated LHS sample located in "LatinHyperCubeSamples_28param_1000samples_v02_29JUL2025.xlsx".
 
-OUTPUTS:
+--- OUTPUTS:
+
 "Main_Publication.py" saves out the following results to a "Results" directory:
 - For each configuration, a data table (one row per parameter set) with the model inputs and outputs for each parameter set. Example: "data_oneRowPerParamSet_topoID_30073.csv"
 - For the entire screen, a summary data table (one row per configuration) with the robustness and parameter preference calculations for each configuration. Example: "data_oneRowPerConfig.xlsx". Note that parameter preferences for all parameters except n_TF are given as log10(Parameter). 
 - (if Toggle_PlotTimecourses=True) Timecourse plots of [TF], Promoter States (I/P/A/R), and mRNA for sustained (left) versus (pulsatile) TF inputs. Example: "Timecourse_Dynamics_topo_30073_paramID_1"
 
-
-Notes on Terminology and Definitions in the Code (compared to the paper):
+--- Notes on Terminology and Definitions in the Code (compared to the paper):
 
 1) The transition rate constant is defined in the code as: kij = kij_0 * (rho_B*epsilon_ij_B  + (1-rho_B)*epsilon_ij_U). 
 With this definition, epsilon_ij_B=1 corresponds to TF-independent, epsilon_ij_B>1 corresponds to positive regulation by the TF, and 0<epsilon_ij_B<1 corresponds to negative regulation by the TF.
